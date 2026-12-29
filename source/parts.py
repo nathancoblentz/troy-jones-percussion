@@ -7,7 +7,7 @@ CTA='Ask about lessons'
 def btn(w='Private lessons'): return f'<a class="btn" href="#contact" data-want="{w}">{CTA}</a>'
 def head(eye,h,p='',extra=''): return f'<div class="head" data-rise><span class="eye">{eye}</span><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}{extra}</div>'
 # Troy's studio photos: key -> original width, where the round window looks. Originals live untouched in img/full/; browsers pick the lightest copy that still looks sharp.
-FULL={'at-kit':(6192,'0%'),'portrait':(6908,'35%'),'marimba':(6743,'72%'),'room':(6041,'55%'),'standing':(5884,'45%'),'kits':(6133,'22%'),'lesson-room':(6105,'50%')}
+FULL={'at-kit':(6192,'0%'),'portrait':(6908,'35%'),'marimba':(6743,'72%'),'room':(6041,'55%'),'standing':(5884,'45%'),'kits':(6133,'22%'),'lesson-room':(6105,'62%'),'sticks':(6157,'42%')}
 def src(n,sizes='(max-width:760px) 160vw, 800px'):
     if n not in FULL: return f'src="img/{n}.webp"'
     w,x=FULL[n]; return f'src="img/full/{n}.jpg" srcset="'+', '.join(f'img/{n}-{s}.webp {s}w' for s in (900,1800,2600))+f', img/full/{n}.jpg {w}w" sizes="{sizes}" style="object-position:{x} 50%"'

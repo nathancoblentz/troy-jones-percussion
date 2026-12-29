@@ -43,11 +43,9 @@ ST=[('Kentucky <em>roots</em>',["Originally from Louisville, Kentucky, Troy bega
 ("Teaching in <em>Greenville</em>",["In 2014, Troy made Greenville, South Carolina, his home. In addition to owning a private percussion teaching studio, he is also the percussion instructor at the South Carolina Governor's School for the Arts and Humanities. Drawing from decades of experience on stage and in the classroom, he works with aspiring percussionists of all ages, backgrounds, and abilities."],'lesson-room'),
 ("From first sticks to big <em>auditions</em>",["Whether working with a young student picking up a pair of drumsticks for the first time, guiding an advancing percussionist through the demands of competitive auditions, or helping an experienced musician refine their craft, Troy approaches every lesson with enthusiasm, patience, and a genuine investment in the student's development."],'vibes'),
 ("Still behind the <em>drums</em>",["Although teaching has become a central part of his musical life, performing remains a passion. Troy still enjoys getting behind the drums, collaborating with fellow musicians, and taking every opportunity to experience the excitement of live music."],'gig')]
+ALTS={'lesson-room':"Two snare drums and a marimba in Troy's teaching studio"}
 def stop(i,h,ps,img):
-    if img=='lesson-room': # full-width photo, so five round ones in a row don't get monotonous
-        ph=pic(img,.08,"Troy's teaching studio, with a vibraphone, two snare drums and a marimba").replace('800px','100vw')
-        return f'<section class="wide sec">{ph}<div class="in"><div class="txt" data-rise><h2>{h}</h2>{"".join(f"<p>{x}</p>" for x in ps)}</div></div></section>'
-    t=f'<div class="txt" data-rise><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div>';r=ringed(img)
+    t=f'<div class="txt" data-rise><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div>';r=ringed(img,ALTS.get(img,''))
     return f'<section class="{"band " if i%2==0 else ""}pair{"" if i%2 else " flip"} sec"><div class="in">{r+t if i%2 else t+r}</div></section>'
 # Text nate sent 2026-12-29. Don't reword.
 PHIL=["My teaching philosophy centers on building strong fundamentals, encouraging individual growth, fostering musical independence, and helping each student recognize their own potential.",
@@ -55,7 +53,7 @@ PHIL=["My teaching philosophy centers on building strong fundamentals, encouragi
 "I don't simply teach students how to play exercises or songs. My goal is to equip them with the tools to think critically, solve musical problems, practice effectively, and take ownership of their own musical development."]
 page('about','About Troy Jones, Percussion Instructor in Greenville, SC',"Troy Jones has 25+ years performing and teaching percussion. Private studio owner and percussion instructor at the SC Governor's School in Greenville.",f'''<main>{top('Percussion instructor in Greenville, SC',ABOUT[1],'Troy is a professional percussionist and dedicated music educator with more than 25 years of experience performing, teaching, and sharing his passion for music.','at-kit',ALT4)}
 {''.join(stop(i,*x) for i,x in enumerate(ST))}
-<section class="sec" id="philosophy"><div class="in qa"><div data-rise><h2>My <em>philosophy</em></h2></div><div class="phil" data-rise><p>{PHIL[0]}</p><p>{PHIL[1]}</p><p>{PHIL[2]}</p></div></div></section></main>''')
+<section class="pair sec" id="philosophy"><div class="in">{ringed('sticks','Troy Jones standing in his teaching studio, holding a pair of drumsticks')}<div class="txt phil" data-rise><h2>My <em>philosophy</em></h2><p>{PHIL[0]}</p><p>{PHIL[1]}</p><p>{PHIL[2]}</p></div></div></section></main>''')
 
 items=''.join(f'<div class="item">{pic(i,.04)}<span class="facts"><span class="tbd">$ price</span><span class="tbd">condition</span></span><h3>{n}</h3><p class="muted">Stand-in listing until Troy sends real ones: brand, size, age, and any dings.</p><a class="more" href="#contact" data-want="Gear for sale" data-note="the {n.lower()}">Ask about this one</a></div>' for i,n in GEAR)
 page('gear','Drum Gear for Sale in Greenville, SC | Troy Jones Percussion','Drums, cymbals, mics and hardware for sale from Troy Jones Percussion in Greenville, SC.',f'''<main>{top('Drum gear for sale in Greenville, SC',GEARH[1],'See something you like? Ask about it. No cart, no checkout, just a note to me.','cymbal')}

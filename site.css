@@ -68,20 +68,12 @@ summary{min-height:60px;padding:12px 0}.end{padding-block:var(--s4)}
 @media(min-width:761px) and (max-width:1100px){.hero p{max-width:min(40ch,38vw)}}
 /* Keep the top of Troy's head inside the circle */
 .ends .photo>img{top:-3%;height:110%}
-.phil{display:grid;gap:var(--s2)}.phil p{max-width:64ch}.phil p:first-child{font:400 clamp(23px,2.2vw,29px)/1.35 var(--disp);letter-spacing:-.01em;max-width:34em;margin-bottom:var(--s1)}
+.phil{display:grid;gap:var(--s2)}.phil p{max-width:64ch}.phil h2+p{font:400 clamp(23px,2.2vw,29px)/1.35 var(--disp);letter-spacing:-.01em;max-width:34em;margin-bottom:var(--s1)}
 
 /* Refinement passes */
 p{text-wrap:pretty}.hero p,.lead p{text-wrap:balance}
 .qa h2{font-size:clamp(40px,4.3vw,60px)}
 .txt .btn{margin-top:var(--s1)}.close .ask .btn{margin-top:var(--s3)}
-.wide{position:relative;overflow:hidden;display:grid;align-items:end;min-height:clamp(480px,46vw,680px)}
-.wide .photo{position:absolute;inset:0}
-.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--night),.94),rgba(var(--night),.72) 42%,rgba(var(--night),.08) 78%)}
-.wide .in{position:relative;z-index:1;width:100%}.wide .txt{max-width:560px}
-@media(max-width:760px){
- .wide{min-height:0;padding-top:64vw!important}.wide .photo{bottom:auto;height:78vw}
- .wide::after{background:linear-gradient(180deg,transparent 34vw,rgb(var(--night)) 76vw)}
-}
 .photo>img[data-photo=standing]{scale:1.45;transform-origin:47% 22%}
 .pair .txt p{text-wrap:wrap}
 /* a drumhead ring answers when you hover */
@@ -92,4 +84,5 @@ p{text-wrap:pretty}.hero p,.lead p{text-wrap:balance}
 .end>div+div>a,.end>div+div>p{display:flex;align-items:center;min-height:34px;margin:0!important;padding:0}
 @media(max-width:760px){.lines .ln b{font-size:20px;white-space:nowrap}.end>div+div>a,.end>div+div>p{min-height:44px}}
 @media(max-width:760px){.panel .price{margin-top:var(--s3)}}
-@media(min-width:761px) and (max-width:1000px){.lead h1{max-width:6.8em}.wide::after{background:linear-gradient(90deg,rgba(var(--night),.95),rgba(var(--night),.85) 58%,rgba(var(--night),.2))}}
+@media(min-width:761px) and (max-width:1000px){.lead h1{max-width:6.8em}}
+.photo>img[data-photo=sticks]{scale:1.5;transform-origin:44% 8%}
