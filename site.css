@@ -86,3 +86,5 @@ p{text-wrap:pretty}.hero p,.lead p{text-wrap:balance}
 @media(max-width:760px){.panel .price{margin-top:var(--s3)}}
 @media(min-width:761px) and (max-width:1000px){.lead h1{max-width:6.8em}}
 .photo>img[data-photo=sticks]{scale:1.5;transform-origin:44% 8%}
+.faq p a{color:var(--link);text-underline-offset:4px}.faq p{max-width:62ch}
+.end>div+div>a.where{display:block;line-height:1.55;padding-top:6px}
