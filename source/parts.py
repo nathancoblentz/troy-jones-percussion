@@ -1,0 +1,93 @@
+"""The argument, written once. Every design pulls its words from here."""
+import re
+LOGO=re.sub(r'</?symbol[^>]*>','',open('logo.txt').read())
+def logo(cls=''): return f'<svg class="{cls}" viewBox="0 0 144.29 144.41" fill="currentColor" aria-hidden="true">{LOGO}</svg>'
+YT='https://youtube.com/troyjonespercussion'
+CTA='Ask about lessons'
+def btn(w='Private lessons'): return f'<a class="btn" href="#contact" data-want="{w}">{CTA}</a>'
+def head(eye,h,p='',extra=''): return f'<div class="head" data-rise><span class="eye">{eye}</span><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}{extra}</div>'
+def pic(n,depth=.08,alt='',cls=''): return f'<span class="photo {cls}"><img src="img/{n}.webp" alt="{alt}" data-depth="{depth}"{"" if n=="troy" else " loading=lazy"}></span>'
+# 1 promise
+EYE='Percussion instructor in Greenville, SC'
+PROMISE='Practice that finally <em>sticks.</em>'
+H1=f'<h1><span class="eye">{EYE}</span> {PROMISE}</h1>'
+SUP="For students who practice every day and still trip on the same four bars. We find what's actually breaking, then fix that."
+# 2 credibility
+CRED=[('Teaches at',"SC Governor's School for the Arts and Humanities"),('Toured with','Drum Corps International'),('Studied at','Eastern Kentucky University'),('Played out of','Nashville')]
+cred=lambda: '<ul class="cred" data-rise="kids">'+''.join(f'<li><span class="muted">{a}</span><b>{b}</b></li>' for a,b in CRED)+'</ul>'
+# 3 the enemy
+SAY="It's rarely about talent. Nobody ever showed them how to <em>practice.</em>"
+# 4 offer
+S=[dict(n='Private lessons',p='$60',u='an hour',img='hand',f='16 weeks in fall and spring, 12 in summer',s='A weekly spot, and somebody who remembers what fell apart last time.'),
+dict(n='A la carte',p='$60',u='an hour',img='cymbal',f='No weekly slot, booked as openings come up',s='One audition, one ugly passage, or a test run before a full semester.'),
+dict(n='Drum tuning',p='$100',u='at your house',img='tom',f='Within 20 miles of Greenville',s='I come to you and get your drums sounding their best.'),
+dict(n='Studio Sessions',p='$250',u='one-hour slot',img='mic',f='One day each semester at Sit N Spin Recording Studio',s="High quality audio and video of what you've been working on.")]
+OFFER=('Services','Pick the help you <em>need</em>')
+# 5 proof
+QUOTES=[('A parent says what changed at home. "Great teacher" doesn\'t count.',"Parent's name, student's school"),('A student names the thing they got into, and what they played.',"Student's name, where they play now"),('A band director says what they heard in the section afterward.',"Director's name, school")]
+quotes=lambda id='q': f'<div class="slide quotes" id="{id}" tabindex="0" role="group" aria-label="Testimonials">'+''.join(f'<figure><blockquote>{q}</blockquote><figcaption><span class="tbd">{a}</span></figcaption></figure>' for q,a in QUOTES)+'</div>'
+def arrows(id): return f'<div class="arrows"><button type="button" data-go="{id},-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3L6 11L14 19"/></svg></button><button type="button" data-go="{id},1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L16 11L8 19"/></svg></button></div>'
+PLAY='<svg class="play" width="60" height="60" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="33" fill="#f7f5f0"/><path d="M27 21L46 33L27 45Z" fill="#1a1a18"/></svg>'
+VID=[('Newest video lands here','ride'),('The one before that','kit'),('And the one before that','gig')]
+VIDS=[f'<a class="vid" href="{YT}"><span class="photo"><img src="img/{i}.webp" alt="" loading="lazy">{PLAY}</span><span class="tbd" style="justify-self:start">{t}</span></a>' for t,i in VID]
+WATCH=('On YouTube','Hear it before you <em>book</em> it')
+YTL=f'<a class="more" href="{YT}">See every video on YouTube</a>'
+# 6 the hard case
+GOV=("Governor's School auditions",'Start before the list <em>scares</em> you',"I'm the percussion instructor at the South Carolina Governor's School for the Arts and Humanities, right here in Greenville. The suggested audition list covers snare, timpani and marimba. Bring the hard parts here, early.")
+GOVW="Governor's School audition prep"
+# 7 who
+ABOUT=('About Troy','25+ years behind the <em>kit</em>')
+BIO=["I'm from Louisville, studied percussion performance at Eastern Kentucky University, and toured the country with Drum Corps International. Then I spent several years playing professionally out of Nashville.","Greenville's been home since 2014. I teach all ages and every level here."]
+REFUSE="No faster tempo until the slow one is clean. Ever."
+# 8 gear
+GEARH=('Gear for sale','Good gear looking for a new <em>home</em>')
+GEAR=[('tom','Drum or drum set'),('cymbal','Cymbal'),('mic','Mics and hardware')]
+gear=lambda: ''.join(f'<a class="item" href="#contact" data-want="Gear for sale">{pic(i,.04)}<span class="facts"><span class="tbd">$ price</span><span class="tbd">condition</span></span><h3>{n}</h3><p class="muted">Stand-in photo and listing until Troy sends real ones.</p></a>' for i,n in GEAR)
+# 9 objections
+FAQH=('FAQs','Before you <em>ask</em>')
+FAQ=[('Do I need to own drums?',"Not to get started on snare. A pair of sticks and a practice pad will take you a long way. Marimba and timpani need a plan, so tell me what your school lets you use."),('My kid already has band. Why add lessons?',"Band has one director and a room full of kids. This is one teacher, one student, and the two measures that keep falling apart."),('What ages and levels do you teach?','All of them. Some students are picking up sticks for the first time. Some are experienced players cleaning up one thing.'),('What if a whole semester is too much?',"Take one lesson. That's what a la carte is for."),('Where do lessons happen?','<span class="tbd">Studio location goes here</span>'),('What if we have to cancel?','<span class="tbd">Troy\'s cancellation and make-up policy goes here</span>')]
+faqs=lambda: '<div class="faq" data-rise>'+''.join(f'<details name="faq"{" open" if n==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for n,(q,a) in enumerate(FAQ))+'</div>'
+# 10 the ask
+ASKH=('Contact','Tell me where it <em>falls apart</em>')
+FORM='''<form class="ask">Hi Troy, I'm <span class="nb"><input id="name" aria-label="Your name" autocomplete="name" placeholder="your name" required>.</span> I'd like to ask about <span class="nb"><select id="want" aria-label="What you want to ask about">'''+''.join(f'<option>{s["n"]}</option>' for s in S)+f'''<option>{GOVW}</option><option>Gear for sale</option></select>.</span> The part that keeps falling apart is <span class="nb"><input id="note" aria-label="What is giving you trouble" placeholder="that one fill" style="--w:12em">.</span> Write me back at <span class="nb"><input id="email" type="email" aria-label="Your email" autocomplete="email" placeholder="you@email.com" style="--w:13em" required>.</span> <span class="opt">Sent by a friend? <span class="nb"><input id="who" aria-label="Who sent you, optional" placeholder="their name" style="--w:8em">.</span></span><br><button class="btn" type="submit">{CTA}</button><p id="sent" role="status"></p></form>'''
+PAGES=[('services','Services'),('governors-school',"Governor's School"),('about','About'),('gear','Gear for sale'),('faqs-and-policies','FAQs and policies')]
+LINKS='<a href="index.html">Home</a>'+''.join(f'<a href="{k}.html">{n}</a>' for k,n in PAGES)
+END=f'''<div class="end"><div><b>Not ready yet?</b><p>Get one email when semester spots open. That's it.</p><form class="list"><input id="openings" type="email" aria-label="Email for semester openings" placeholder="you@email.com" autocomplete="email" required><button type="submit">Tell me</button></form><p class="said" role="status"></p></div><div><b>Pages</b>{LINKS}</div><div><b>Find Troy</b><a href="{YT}">YouTube</a><p><span class="tbd">Facebook and Instagram links</span></p><p style="margin-top:12px"><span class="tbd">Phone and email</span></p><p style="margin-top:12px">Greenville, SC</p></div></div>'''
+THUMB=f'<a class="btn thumb" href="#contact" data-want="Private lessons">{CTA}</a>'
+ALT='Troy Jones behind a drum kit, one stick raised, eyes locked on something off to the side'
+ALT2='Troy laughing behind the kit at an outdoor gig, sunglasses on, both sticks up'
+
+import json
+SLUG=['private-lessons','a-la-carte','drum-tuning','studio-sessions']
+def header(me):
+    a=lambda k,n:f'<a href="{k}.html"{" aria-current=page" if k==me else ""}>{n}</a>'
+    return f'''<header class="top"><a class="name" href="index.html">{logo()}<span>Troy Jones Percussion</span></a><nav aria-label="Main">{a('services','Services')}{a('governors-school',"Governor's School")}{a('about','About')}{a('gear','Gear')}{a('faqs-and-policies','FAQs')}</nav><button class="ink" type="button" role="switch" aria-checked="true" aria-label="Indigo color"><span>Color</span><i></i></button>{btn()}<button class="menu" type="button" aria-expanded="false">Menu</button></header>'''
+FOOT=lambda home=False: f'''<footer class="close{"" if home else " inner"}" id="contact"><div class="sec"><div class="in ends"><div>{head(*ASKH)}{FORM}</div>{"" if home else ringed("gig",ALT2)}</div></div><div class="endbar"><div class="in">{END}</div></div></footer>'''
+RINGS=''.join(f'<i style="--n:{n}"></i>' for n in range(1,6))
+def ringed(n,alt='',cls=''): return f'<div class="ringed {cls}">{RINGS}{pic(n,.06,alt)}</div>'
+def top(eye,h,p,img,alt='',extra=''): return f'''<section class="lead sec"><div class="in"><div class="txt"><h1><span class="eye">{eye}</span> {h}</h1><p>{p}</p>{extra}</div>{ringed(img,alt)}</div></section>'''
+def page(k,title,desc,body,home=False,ld=None):
+    lds=''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (ld or []))
+    meta='<meta name="claude:search" content="Website prototype for a percussion teacher in Greenville, SC. Dark night-indigo pages with round drumhead photos, a serif headline and a menu to services and prices, audition help, about, gear for sale, and FAQs. A music teacher site or small business website mockup.">' if home else ''
+    open(k+'.html','w').write(f'''<!DOCTYPE html>
+<html lang="en" data-ink="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{title}</title>{meta}
+<meta name="description" content="{desc}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+{lds}
+</head>
+<body id="top" class="{"home" if home else "inside"}" data-topic="{dict(gear="Gear for sale").get(k,GOVW if k=="governors-school" else "Private lessons")}">
+{header(k)}
+{body}
+{FOOT(home)}
+{THUMB}
+<script src="base.js"></script>
+</body>
+</html>''')

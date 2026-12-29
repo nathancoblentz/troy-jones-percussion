@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Troy Jones five designs</title>
+<meta name="claude:search" content="Five website design options for a percussion teacher in Greenville, SC, shown one at a time in a full-screen preview. A bar along the bottom flips between Headliner, Late Set, Control Room, Drumhead and Album, and a switch turns the indigo accent off for pure black and white. A design comparison or homepage mockup picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#111;color:#fff;font:500 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+iframe{width:100%;height:100%;border:0;display:block;background:#111}
+#bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#bar button{min-height:44px;border:0;border-radius:99px;background:none;color:#fff;font:inherit;padding:0 16px;cursor:pointer;white-space:nowrap}
+#bar button:not([aria-pressed=true]):hover{background:#2b2b2b}
+#bar [aria-pressed=true]{background:#fff;color:#111}
+#ink{display:flex;align-items:center;gap:9px;margin-left:18px}
+#ink i{width:42px;height:24px;border-radius:12px;padding:3px;background:#555}
+#ink i::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+#ink[aria-checked=true] i{background:#5b3df5}#ink[aria-checked=true] i::after{transform:translateX(18px)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){#bar{gap:2px;padding-inline:6px;justify-content:space-between}#bar button{padding:0 15px}#bar span{display:none}#ink{margin-left:4px}}
+</style>
+</head>
+<body>
+<iframe id="view" title="Design preview" src="about:blank"></iframe>
+<div id="bar" role="toolbar" aria-label="Designs"></div>
+<script>
+{
+const D=[['headliner','one','Headliner'],['late-set','two','Late Set'],['control-room','three','Control Room'],['drumhead','four','Drumhead'],['album','five','Album']];
+const bar=document.getElementById('bar'),view=document.getElementById('view');
+let ink='indigo',now='';
+bar.innerHTML=D.map(([k,,n],i)=>`<button type="button" data-k="${k}" aria-label="${i+1}, ${n}">${i+1}<span>&nbsp; ${n}</span></button>`).join('')+'<button type="button" id="ink" role="switch" aria-checked="true" aria-label="Indigo color"><span>Color</span><i></i></button>';
+const tell=()=>view.contentWindow.postMessage(ink,'*');
+const show=()=>{const d=D.find(d=>d[0]===location.hash.slice(1))||D[0];if(now===d[0])return;now=d[0];view.src=d[1]+'.html';view.title=d[2]+' design preview';bar.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===now))};
+bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){location.hash=b.dataset.k;return}
+ ink=ink==='bw'?'indigo':'bw';b.setAttribute('aria-checked',ink==='indigo');tell()};
+addEventListener('message',e=>{if(e.source===view.contentWindow&&e.data==='ready')tell()});
+view.onload=tell;
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
