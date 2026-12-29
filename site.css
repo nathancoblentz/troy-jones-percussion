@@ -62,3 +62,10 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--link);t
 [data-ink=bw] img{filter:grayscale(1)}
 .say{background:rgba(var(--night),.5)}
 .stage img:nth-child(2){object-position:55% 60%}.stage img:nth-child(3){object-position:50% 70%}
+
+/* About page bio: compact rows, so the five parts read as one story */
+.stop.sec{padding-block:clamp(56px,5vw,72px)}
+.pair.stop .in{grid-template-columns:4fr 7fr;gap:var(--s3) 7%}.pair.stop.flip .in{grid-template-columns:7fr 4fr}
+.pair.stop .ringed,.pair.stop.flip .ringed{width:min(100%,360px);margin:0 auto}
+.stop .txt{gap:var(--s2)}.stop .txt p{max-width:64ch}
+@media(max-width:760px){.stop.sec{padding-block:52px}.pair.stop .in,.pair.stop.flip .in{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.pair.stop .ringed,.pair.stop.flip .ringed{width:56%;margin:0 auto}}
