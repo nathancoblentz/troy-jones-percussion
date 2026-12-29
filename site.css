@@ -68,3 +68,4 @@ summary{min-height:60px;padding:12px 0}.end{padding-block:var(--s4)}
 @media(min-width:761px) and (max-width:1100px){.hero p{max-width:min(40ch,38vw)}}
 /* Keep the top of Troy's head inside the circle */
 .ends .photo>img{top:-3%;height:110%}
+.phil{display:grid;gap:var(--s2)}.phil p{max-width:64ch}.phil p:first-child{font:400 clamp(23px,2.2vw,29px)/1.35 var(--disp);letter-spacing:-.01em;max-width:34em;margin-bottom:var(--s1)}
