@@ -35,7 +35,7 @@ const stage=$('.stage');
 if(stage){const rings=$('.rings'),open=$('.say'),end=$('#contact');
  const clamp=v=>Math.min(1,Math.max(0,v)), ease=v=>v*v*(3-2*v);
  const size=()=>{const w=innerWidth,h=innerHeight,phone=small.matches,r0=phone?w*.47:Math.min(h*.45,w*.29),x=phone?w*.5:w*.73,y=phone?r0+44:h*.53;
-  const a=clamp((scrollY-h*.12)/(open.offsetTop-h*.45-h*.12)), b=clamp((h*1.0-end.getBoundingClientRect().top)/(h*.75));
+  const a=clamp((scrollY-h*.12)/(open.offsetTop-h*.45-h*.12)), b=clamp((h*1.2-end.getBoundingClientRect().top)/(h*.5));
   const full=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))+4, t=ease(a)*(1-ease(b)), r=r0+(full-r0)*t;
   for(const [k,v] of [['--r',r],['--r0',r0],['--x',x],['--y',y]])root.style.setProperty(k,v.toFixed(1)+'px');
   root.style.setProperty('--z',Math.max(1,r*.96/r0).toFixed(3));rings.style.opacity=clamp(1-t*4)};
