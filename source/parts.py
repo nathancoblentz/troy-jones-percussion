@@ -21,7 +21,7 @@ SAY="It's rarely about talent. Nobody ever showed them how to <em>practice.</em>
 S=[dict(n='Private lessons',p='$60',u='an hour',img='hand',f='16 weeks in fall and spring, 12 in summer',s='A weekly spot, and somebody who remembers what fell apart last time.'),
 dict(n='A la carte',p='$60',u='an hour',img='cymbal',f='No weekly slot, booked as openings come up',s='One audition, one ugly passage, or a test run before a full semester.'),
 dict(n='Drum tuning',p='$100',u='at your house',img='tom',f='Within 20 miles of Greenville',s='I come to you and get your drums sounding their best.'),
-dict(n='Studio Sessions',p='$250',u='one-hour slot',img='mic',f='One day each semester at Sit N Spin Recording Studio',s="High quality audio and video of what you've been working on.")]
+dict(n='Studio Sessions',p='$250',u='one-hour slot',img='studio-kit',f='One day each semester at Sit N Spin Recording Studio',s="High quality audio and video of what you've been working on.")]
 OFFER=('Services','Pick the help you <em>need</em>')
 # 5 proof
 QUOTES=[('A parent says what changed at home. "Great teacher" doesn\'t count.',"Parent's name, student's school"),('A student names the thing they got into, and what they played.',"Student's name, where they play now"),('A band director says what they heard in the section afterward.',"Director's name, school")]
