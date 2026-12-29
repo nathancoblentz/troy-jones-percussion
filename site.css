@@ -92,4 +92,4 @@ p{text-wrap:pretty}.hero p,.lead p{text-wrap:balance}
 .end>div+div>a,.end>div+div>p{display:flex;align-items:center;min-height:34px;margin:0!important;padding:0}
 @media(max-width:760px){.lines .ln b{font-size:20px;white-space:nowrap}.end>div+div>a,.end>div+div>p{min-height:44px}}
 @media(max-width:760px){.panel .price{margin-top:var(--s3)}}
-@media(min-width:761px) and (max-width:1000px){.lead h1{max-width:7.6em}.wide::after{background:linear-gradient(90deg,rgba(var(--night),.95),rgba(var(--night),.85) 58%,rgba(var(--night),.2))}}
+@media(min-width:761px) and (max-width:1000px){.lead h1{max-width:6.8em}.wide::after{background:linear-gradient(90deg,rgba(var(--night),.95),rgba(var(--night),.85) 58%,rgba(var(--night),.2))}}
