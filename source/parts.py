@@ -6,7 +6,12 @@ YT='https://youtube.com/troyjonespercussion'
 CTA='Ask about lessons'
 def btn(w='Private lessons'): return f'<a class="btn" href="#contact" data-want="{w}">{CTA}</a>'
 def head(eye,h,p='',extra=''): return f'<div class="head" data-rise><span class="eye">{eye}</span><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}{extra}</div>'
-def pic(n,depth=.08,alt='',cls=''): return f'<span class="photo {cls}"><img src="img/{n}.webp" alt="{alt}" data-depth="{depth}"{"" if n=="troy" else " loading=lazy"}></span>'
+# Troy's studio photos: key -> original width, where the round window looks. Originals live untouched in img/full/; browsers pick the lightest copy that still looks sharp.
+FULL={'at-kit':(6192,'0%'),'portrait':(6908,'35%'),'marimba':(6743,'72%'),'room':(6041,'55%')}
+def src(n,sizes='(max-width:760px) 160vw, 800px'):
+    if n not in FULL: return f'src="img/{n}.webp"'
+    w,x=FULL[n]; return f'src="img/full/{n}.jpg" srcset="'+', '.join(f'img/{n}-{s}.webp {s}w' for s in (900,1800,2600))+f', img/full/{n}.jpg {w}w" sizes="{sizes}" style="object-position:{x} 50%"'
+def pic(n,depth=.08,alt='',cls=''): return f'<span class="photo {cls}"><img {"" if n in ("troy","at-kit") else "loading=lazy "}{src(n)} alt="{alt}" data-depth="{.02 if n=="portrait" else depth}"></span>'
 # 1 promise
 EYE='Percussion instructor in Greenville, SC'
 PROMISE='Practice that finally <em>sticks.</em>'
@@ -18,7 +23,7 @@ cred=lambda: '<ul class="cred" data-rise="kids">'+''.join(f'<li><span class="mut
 # 3 the enemy
 SAY="It's rarely about talent. Nobody ever showed them how to <em>practice.</em>"
 # 4 offer
-S=[dict(n='Private lessons',p='$60',u='an hour',img='hand',f='16 weeks in fall and spring, 12 in summer',s='A weekly spot, and somebody who remembers what fell apart last time.'),
+S=[dict(n='Private lessons',p='$60',u='an hour',img='room',f='16 weeks in fall and spring, 12 in summer',s='A weekly spot, and somebody who remembers what fell apart last time.'),
 dict(n='A la carte',p='$60',u='an hour',img='cymbal',f='No weekly slot, booked as openings come up',s='One audition, one ugly passage, or a test run before a full semester.'),
 dict(n='Drum tuning',p='$100',u='at your house',img='tom',f='Within 20 miles of Greenville',s='I come to you and get your drums sounding their best.'),
 dict(n='Studio Sessions',p='$250',u='one-hour slot',img='studio-kit',f='One day each semester at Sit N Spin Recording Studio',s="High quality audio and video of what you've been working on.")]
@@ -54,6 +59,8 @@ PAGES=[('services','Services'),('governors-school',"Governor's School"),('about'
 LINKS='<a href="index.html">Home</a>'+''.join(f'<a href="{k}.html">{n}</a>' for k,n in PAGES)
 END=f'''<div class="end"><div><b>Not ready yet?</b><p>Get one email when semester spots open. That's it.</p><form class="list"><input id="openings" type="email" aria-label="Email for semester openings" placeholder="you@email.com" autocomplete="email" required><button type="submit">Tell me</button></form><p class="said" role="status"></p></div><div><b>Pages</b>{LINKS}</div><div><b>Find Troy</b><a href="{YT}">YouTube</a><p><span class="tbd">Facebook and Instagram links</span></p><p style="margin-top:12px"><span class="tbd">Phone and email</span></p><p style="margin-top:12px">Greenville, SC</p></div></div>'''
 THUMB=f'<a class="btn thumb" href="#contact" data-want="Private lessons">{CTA}</a>'
+ALT3='Troy Jones smiling in his teaching studio, a marimba beside him'
+ALT4='Troy Jones sitting at a drum kit in his teaching studio, sticks in hand'
 ALT='Troy Jones behind a drum kit, one stick raised, eyes locked on something off to the side'
 ALT2='Troy laughing behind the kit at an outdoor gig, sunglasses on, both sticks up'
 
@@ -62,7 +69,7 @@ SLUG=['private-lessons','a-la-carte','drum-tuning','studio-sessions']
 def header(me):
     a=lambda k,n:f'<a href="{k}.html"{" aria-current=page" if k==me else ""}>{n}</a>'
     return f'''<header class="top"><a class="name" href="index.html">{logo()}<span>Troy Jones Percussion</span></a><nav aria-label="Main">{a('services','Services')}{a('governors-school',"Governor's School")}{a('about','About')}{a('gear','Gear')}{a('faqs-and-policies','FAQs')}</nav><button class="ink" type="button" role="switch" aria-checked="true" aria-label="Indigo color"><span>Color</span><i></i></button>{btn()}<button class="menu" type="button" aria-expanded="false">Menu</button></header>'''
-FOOT=lambda home=False: f'''<footer class="close{"" if home else " inner"}" id="contact"><div class="sec"><div class="in ends"><div>{head(*ASKH)}{FORM}</div>{"" if home else ringed("gig",ALT2)}</div></div><div class="endbar"><div class="in">{END}</div></div></footer>'''
+FOOT=lambda home=False: f'''<footer class="close{"" if home else " inner"}" id="contact"><div class="sec"><div class="in ends"><div>{head(*ASKH)}{FORM}</div>{"" if home else ringed("portrait",ALT3)}</div></div><div class="endbar"><div class="in">{END}</div></div></footer>'''
 RINGS=''.join(f'<i style="--n:{n}"></i>' for n in range(1,6))
 def ringed(n,alt='',cls=''): return f'<div class="ringed {cls}">{RINGS}{pic(n,.06,alt)}</div>'
 def top(eye,h,p,img,alt='',extra=''): return f'''<section class="lead sec"><div class="in"><div class="txt"><h1><span class="eye">{eye}</span> {h}</h1><p>{p}</p>{extra}</div>{ringed(img,alt)}</div></section>'''
