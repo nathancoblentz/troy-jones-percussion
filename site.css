@@ -88,3 +88,5 @@ p{text-wrap:pretty}.hero p,.lead p{text-wrap:balance}
 .photo>img[data-photo=sticks]{scale:1.5;transform-origin:44% 8%}
 .faq p a{color:var(--link);text-underline-offset:4px}.faq p{max-width:62ch}
 .end>div+div>a.where{display:block;line-height:1.55;padding-top:6px}
+.vid b{display:block;font:400 23px/1.3 var(--disp);text-wrap:balance}.vid .muted{display:block;margin-top:4px;font-size:15px}.vid .play{width:48px;height:48px;margin:-24px;opacity:.92}
+.vid{align-content:start}

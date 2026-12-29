@@ -34,8 +34,9 @@ QUOTES=[('A parent says what changed at home. "Great teacher" doesn\'t count.',"
 quotes=lambda id='q': f'<div class="slide quotes" id="{id}" tabindex="0" role="group" aria-label="Testimonials">'+''.join(f'<figure><blockquote>{q}</blockquote><figcaption><span class="tbd">{a}</span></figcaption></figure>' for q,a in QUOTES)+'</div>'
 def arrows(id): return f'<div class="arrows"><button type="button" data-go="{id},-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3L6 11L14 19"/></svg></button><button type="button" data-go="{id},1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L16 11L8 19"/></svg></button></div>'
 PLAY='<svg class="play" width="60" height="60" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="33" fill="#f7f5f0"/><path d="M27 21L46 33L27 45Z" fill="#1a1a18"/></svg>'
-VID=[('Newest video lands here','ride'),('The one before that','kit'),('And the one before that','gig')]
-VIDS=[f'<a class="vid" href="{YT}"><span class="photo"><img src="img/{i}.webp" alt="" loading="lazy">{PLAY}</span><span class="tbd" style="justify-self:start">{t}</span></a>' for t,i in VID]
+# The three videos nate sent 2026-12-29, titles as they are on YouTube: id, piece, player, photo, where the round window looks
+VID=[('EL0_daeQngo','Square Wheel by Nate Smith','Performed by Jack Wheat','yt-square-wheel','88%'),('GGB1BZI7GWc',"Free Fallin'",'Performed by Tommy Harber','yt-free-fallin','78%'),('x6fk4rWlyrU','Latinissmo by String Cheese Incident','Performed by Troy Jones','yt-latinissmo','58%')]
+VIDS=[f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="photo"><img src="img/{i}.webp" alt="" loading="lazy" style="object-position:{x} 50%">{PLAY}</span><span><b>{t}</b><span class="muted">{w}</span></span></a>' for v,t,w,i,x in VID]
 WATCH=('On YouTube','Hear it before you <em>book</em> it')
 YTL=f'<a class="more" href="{YT}">See every video on YouTube</a>'
 # 6 the hard case
