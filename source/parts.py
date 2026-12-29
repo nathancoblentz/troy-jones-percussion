@@ -7,11 +7,11 @@ CTA='Ask about lessons'
 def btn(w='Private lessons'): return f'<a class="btn" href="#contact" data-want="{w}">{CTA}</a>'
 def head(eye,h,p='',extra=''): return f'<div class="head" data-rise><span class="eye">{eye}</span><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}{extra}</div>'
 # Troy's studio photos: key -> original width, where the round window looks. Originals live untouched in img/full/; browsers pick the lightest copy that still looks sharp.
-FULL={'at-kit':(6192,'0%'),'portrait':(6908,'35%'),'marimba':(6743,'72%'),'room':(6041,'55%')}
+FULL={'at-kit':(6192,'0%'),'portrait':(6908,'35%'),'marimba':(6743,'72%'),'room':(6041,'55%'),'standing':(5884,'45%'),'kits':(6133,'22%'),'lesson-room':(6105,'50%')}
 def src(n,sizes='(max-width:760px) 160vw, 800px'):
     if n not in FULL: return f'src="img/{n}.webp"'
     w,x=FULL[n]; return f'src="img/full/{n}.jpg" srcset="'+', '.join(f'img/{n}-{s}.webp {s}w' for s in (900,1800,2600))+f', img/full/{n}.jpg {w}w" sizes="{sizes}" style="object-position:{x} 50%"'
-def pic(n,depth=.08,alt='',cls=''): return f'<span class="photo {cls}"><img {"" if n in ("troy","at-kit") else "loading=lazy "}{src(n)} alt="{alt}" data-depth="{.02 if n=="portrait" else depth}"></span>'
+def pic(n,depth=.08,alt='',cls=''): return f'<span class="photo {cls}"><img {"" if n in ("troy","at-kit","standing","kits","marimba") else "loading=lazy "}{src(n)} alt="{alt}" data-photo="{n}" data-depth="{.02 if n=="portrait" else depth}"></span>'
 # 1 promise
 EYE='Percussion instructor in Greenville, SC'
 PROMISE='Practice that finally <em>sticks.</em>'
@@ -53,14 +53,16 @@ FAQH=('FAQs','Before you <em>ask</em>')
 FAQ=[('Do I need to own drums?',"Not to get started on snare. A pair of sticks and a practice pad will take you a long way. Marimba and timpani need a plan, so tell me what your school lets you use."),('My kid already has band. Why add lessons?',"Band has one director and a room full of kids. This is one teacher, one student, and the two measures that keep falling apart."),('What ages and levels do you teach?','All of them. Some students are picking up sticks for the first time. Some are experienced players cleaning up one thing.'),('What if a whole semester is too much?',"Take one lesson. That's what a la carte is for."),('Where do lessons happen?','<span class="tbd">Studio location goes here</span>'),('What if we have to cancel?','<span class="tbd">Troy\'s cancellation and make-up policy goes here</span>')]
 faqs=lambda: '<div class="faq" data-rise>'+''.join(f'<details name="faq"{" open" if n==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for n,(q,a) in enumerate(FAQ))+'</div>'
 # 10 the ask
+GEARASK=('Contact','See something you <em>want?</em>')
 ASKH=('Contact','Tell me where it <em>falls apart</em>')
-FORM='''<form class="ask">Hi Troy, I'm <span class="nb"><input id="name" aria-label="Your name" autocomplete="name" placeholder="your name" required>.</span> I'd like to ask about <span class="nb"><select id="want" aria-label="What you want to ask about">'''+''.join(f'<option>{s["n"]}</option>' for s in S)+f'''<option>{GOVW}</option><option>Gear for sale</option></select>.</span> The part that keeps falling apart is <span class="nb"><input id="note" aria-label="What is giving you trouble" placeholder="that one fill" style="--w:12em">.</span> Write me back at <span class="nb"><input id="email" type="email" aria-label="Your email" autocomplete="email" placeholder="you@email.com" style="--w:13em" required>.</span> <span class="opt">Sent by a friend? <span class="nb"><input id="who" aria-label="Who sent you, optional" placeholder="their name" style="--w:8em">.</span></span><br><button class="btn" type="submit">{CTA}</button><p id="sent" role="status"></p></form>'''
+FORM='''<form class="ask">Hi Troy, I'm <span class="nb"><input id="name" aria-label="Your name" autocomplete="name" placeholder="your name" required>.</span> I'd like to ask about <span class="nb"><select id="want" aria-label="What you want to ask about">'''+''.join(f'<option>{s["n"]}</option>' for s in S)+f'''<option>{GOVW}</option><option>Gear for sale</option></select>.</span> <span id="ask-note">The part that keeps falling apart is</span> <span class="nb"><input id="note" aria-label="Details" placeholder="that one fill" style="--w:12em">.</span> Write me back at <span class="nb"><input id="email" type="email" aria-label="Your email" autocomplete="email" placeholder="you@email.com" style="--w:13em" required>.</span> <span class="opt">Sent by a friend? <span class="nb"><input id="who" aria-label="Who sent you, optional" placeholder="their name" style="--w:8em">.</span></span><button class="btn" type="submit">{CTA}</button><p id="sent" role="status"></p></form>'''
 PAGES=[('services','Services'),('governors-school',"Governor's School"),('about','About'),('gear','Gear for sale'),('faqs-and-policies','FAQs and policies')]
 LINKS='<a href="index.html">Home</a>'+''.join(f'<a href="{k}.html">{n}</a>' for k,n in PAGES)
 END=f'''<div class="end"><div><b>Not ready yet?</b><p>Get one email when semester spots open. That's it.</p><form class="list"><input id="openings" type="email" aria-label="Email for semester openings" placeholder="you@email.com" autocomplete="email" required><button type="submit">Tell me</button></form><p class="said" role="status"></p></div><div><b>Pages</b>{LINKS}</div><div><b>Find Troy</b><a href="{YT}">YouTube</a><p><span class="tbd">Facebook and Instagram links</span></p><p style="margin-top:12px"><span class="tbd">Phone and email</span></p><p style="margin-top:12px">Greenville, SC</p></div></div>'''
 THUMB=f'<a class="btn thumb" href="#contact" data-want="Private lessons">{CTA}</a>'
 ALT3='Troy Jones smiling in his teaching studio, a marimba beside him'
 ALT4='Troy Jones sitting at a drum kit in his teaching studio, sticks in hand'
+ALT5='Troy Jones standing in his teaching studio between a vibraphone, two snare drums and a marimba'
 ALT='Troy Jones behind a drum kit, one stick raised, eyes locked on something off to the side'
 ALT2='Troy laughing behind the kit at an outdoor gig, sunglasses on, both sticks up'
 
@@ -69,7 +71,7 @@ SLUG=['private-lessons','a-la-carte','drum-tuning','studio-sessions']
 def header(me):
     a=lambda k,n:f'<a href="{k}.html"{" aria-current=page" if k==me else ""}>{n}</a>'
     return f'''<header class="top"><a class="name" href="index.html">{logo()}<span>Troy Jones Percussion</span></a><nav aria-label="Main">{a('services','Services')}{a('governors-school',"Governor's School")}{a('about','About')}{a('gear','Gear')}{a('faqs-and-policies','FAQs')}</nav><button class="ink" type="button" role="switch" aria-checked="true" aria-label="Indigo color"><span>Color</span><i></i></button>{btn()}<button class="menu" type="button" aria-expanded="false">Menu</button></header>'''
-FOOT=lambda home=False: f'''<footer class="close{"" if home else " inner"}" id="contact"><div class="sec"><div class="in ends"><div>{head(*ASKH)}{FORM}</div>{"" if home else ringed("portrait",ALT3)}</div></div><div class="endbar"><div class="in">{END}</div></div></footer>'''
+FOOT=lambda home=False,ask=ASKH: f'''<footer class="close{"" if home else " inner"}" id="contact"><div class="sec"><div class="in ends"><div>{head(*ask)}{FORM}</div>{"" if home else ringed("portrait",ALT3)}</div></div><div class="endbar"><div class="in">{END}</div></div></footer>'''
 RINGS=''.join(f'<i style="--n:{n}"></i>' for n in range(1,6))
 def ringed(n,alt='',cls=''): return f'<div class="ringed {cls}">{RINGS}{pic(n,.06,alt)}</div>'
 def top(eye,h,p,img,alt='',extra=''): return f'''<section class="lead sec"><div class="in"><div class="txt"><h1><span class="eye">{eye}</span> {h}</h1><p>{p}</p>{extra}</div>{ringed(img,alt)}</div></section>'''
@@ -93,7 +95,7 @@ def page(k,title,desc,body,home=False,ld=None):
 <body id="top" class="{"home" if home else "inside"}" data-topic="{dict(gear="Gear for sale").get(k,GOVW if k=="governors-school" else "Private lessons")}">
 {header(k)}
 {body}
-{FOOT(home)}
+{FOOT(home,GEARASK if k=='gear' else ASKH)}
 {THUMB}
 <script src="base.js"></script>
 </body>

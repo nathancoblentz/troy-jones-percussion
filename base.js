@@ -64,8 +64,11 @@ $$('[data-go]').forEach(b=>b.onclick=()=>{
 });
 $$('.slide').forEach(s=>s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===s){e.preventDefault();$(`[data-go="${s.id},${d}"]`)?.click()}});
 /* Forms */
-$('#want').value=document.body.dataset.topic;
-$$('[data-want]').forEach(b=>b.addEventListener('click',()=>{$('#want').value=b.dataset.want;if(b.dataset.note)$('#note').value=b.dataset.note}));
-$('.ask').onsubmit=e=>{e.preventDefault();e.target.reset();$('#sent').textContent='Got it. (Prototype: nothing was sent. On the real site this lands in Troy\'s inbox.)'};
+/* The sentence follows what you're asking about */
+const NOTE={'Gear for sale':["I've got my eye on",'the snare'],'Drum tuning':["The drums I've got are",'a five-piece kit'],'Studio Sessions':["What I'd record is",'my audition solo']};
+const setNote=()=>{const [t,ph]=NOTE[$('#want').value]||['The part that keeps falling apart is','that one fill'];$('#ask-note').textContent=t;$('#note').placeholder=ph;$('.ask .btn').textContent={'Gear for sale':'Ask about the gear','Drum tuning':'Ask about drum tuning','Studio Sessions':'Ask about a session'}[$('#want').value]||'Ask about lessons'};
+$('#want').value=document.body.dataset.topic;$('#want').addEventListener('change',setNote);setNote();
+$$('[data-want]').forEach(b=>b.addEventListener('click',()=>{$('#want').value=b.dataset.want;setNote();if(b.dataset.note)$('#note').value=b.dataset.note}));
+$('.ask').onsubmit=e=>{e.preventDefault();e.target.reset();setNote();$('#sent').textContent='Got it. (Prototype: nothing was sent. On the real site this lands in Troy\'s inbox.)'};
 $('.list').onsubmit=e=>{e.preventDefault();e.target.reset();$('.said').textContent='You\'re on the list. (Prototype: nothing was saved.)'};
 }
