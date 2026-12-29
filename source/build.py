@@ -8,7 +8,7 @@ page('index','Percussion Instructor in Greenville, SC | Troy Jones Percussion','
 <main>
 <section class="hero" data-scene="0"><button class="drum" type="button" aria-label="Play the drum"><span>Tap the drum</span></button><div class="l">{H1}<p>{SUP}</p>{btn()}</div></section>
 <div data-scene="1">{cred()}</div>
-<section class="say air mid sec" data-scene="1"><p class="big" data-rise>{SAY}</p></section>
+<section class="say air mid sec" data-scene="1"><p class="big" data-rise>{SAY}</p><p>My goal is to equip them with the tools to think critically, solve musical problems, practice effectively, and take ownership of their own musical development.</p><p><a class="more" href="about.html#philosophy">Read my philosophy</a></p></section>
 <section class="solidb sec" id="services"><div class="in offer"><div class="ringed">{RINGS}<div class="swap">{swap}</div></div><div>{head(*OFFER)}<ul class="menu-list" data-rise="kids">{menu}</ul></div></div></section>
 <section class="shade air mid sec" id="governors-school" data-scene="2">{head(*GOV)}<a class="more" href="{G}">See what the audition asks for</a></section>
 <section class="solidb mid sec"><span class="eye">Families and students</span>{quotes()}{arrows('q')}</section>

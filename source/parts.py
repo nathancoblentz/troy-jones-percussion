@@ -21,7 +21,8 @@ SUP="For students who practice every day and still trip on the same four bars. W
 CRED=[('Teaches at',"SC Governor's School for the Arts and Humanities"),('Toured with','Drum Corps International'),('Studied at','Eastern Kentucky University'),('Played out of','Nashville')]
 cred=lambda: '<ul class="cred" data-rise="kids">'+''.join(f'<li><span class="muted">{a}</span><b>{b}</b></li>' for a,b in CRED)+'</ul>'
 # 3 the enemy
-SAY="It's rarely about talent. Nobody ever showed them how to <em>practice.</em>"
+# Troy's own words, from My philosophy. Don't reword.
+SAY="I don't simply teach students how to play <em>exercises or songs.</em>"
 # 4 offer
 S=[dict(n='Private lessons',p='$60',u='an hour',img='room',f='16 weeks in fall and spring, 12 in summer',s='A weekly spot, and somebody who remembers what fell apart last time.'),
 dict(n='A la carte',p='$60',u='an hour',img='cymbal',f='No weekly slot, booked as openings come up',s='One audition, one ugly passage, or a test run before a full semester.'),
